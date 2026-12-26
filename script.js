@@ -20,7 +20,7 @@ document.getElementById("date").textContent = new Date().toLocaleDateString("fr-
 let taches = charger();
 let filtre = "toutes";
 
-// Lit les tâches enregistrées (tableau vide si rien ou donnée illisible)
+
 function charger() {
   try {
     return JSON.parse(localStorage.getItem(CLE)) || [];
@@ -42,7 +42,6 @@ function creerBouton(texte, classe, action) {
   return bouton;
 }
 
-// Construit l'élément <li> d'une tâche
 function creerElement(tache) {
   const li = document.createElement("li");
   li.classList.toggle("terminee", tache.terminee);
@@ -69,7 +68,6 @@ function creerElement(tache) {
   return li;
 }
 
-// Remplace le texte par un champ ; Entrée valide, Échap annule
 function modifierTache(li, tache) {
   const champ = document.createElement("input");
   champ.type = "text";
@@ -107,7 +105,6 @@ function afficher() {
   afficherProgression(restantes);
 }
 
-// Met à jour la barre et le message d'encouragement
 function afficherProgression(restantes) {
   const total = taches.length;
   const part = total === 0 ? 0 : (total - restantes) / total;
@@ -118,7 +115,7 @@ function afficherProgression(restantes) {
   else if (part >= 0.5) message.textContent = "Plus de la moitié est faite, continuez 💪";
   else message.textContent = "C'est parti, une tâche à la fois 🚀";
 
-  // L'animation de fête se déclenche quand tout est terminé
+
   tableau.classList.toggle("bravo", part === 1);
 }
 
@@ -127,7 +124,6 @@ function actualiser() {
   afficher();
 }
 
-// Ajout (bouton ou touche Entrée)
 formulaire.addEventListener("submit", (e) => {
   e.preventDefault();
   const texte = saisie.value.trim();
