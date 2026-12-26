@@ -1,0 +1,92 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Fond : tableau de liège */
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #2b2118;
+  background: #b9824f radial-gradient(#a06b3c 15%, transparent 16%) 0 0 / 14px 14px;
+  padding: 2rem 1rem;
+}
+
+main {
+  max-width: 48rem;
+  margin: auto;
+  background: #fffaf0;
+  padding: 1.5rem;
+  border: 0.6rem solid #6b4226;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
+}
+
+header { text-align: center; margin-bottom: 1.2rem; }
+h1, li span { font-family: "Segoe Print", "Comic Sans MS", cursive; }
+#date { text-transform: capitalize; color: #6b5543; margin-bottom: 0.8rem; }
+progress { width: 100%; height: 0.9rem; accent-color: #2e8b57; }
+
+label { display: block; margin-bottom: 0.3rem; }
+.ligne { display: flex; gap: 0.5rem; }
+input[type="text"] { flex: 1; min-width: 0; padding: 0.6rem; border: 2px dashed #8a6a50; border-radius: 0.4rem; font: inherit; background: #fff; }
+
+button {
+  padding: 0.6rem 1rem;
+  border: 1px solid #6b4226;
+  border-radius: 2rem;
+  background: #6b4226;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+button:hover { transform: scale(1.06); }
+
+#erreur { color: #b00020; min-height: 1.5rem; }
+#filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0.5rem 0 1.5rem; }
+#filtres button { background: transparent; color: #6b4226; }
+#filtres button.actif { background: #6b4226; color: #fff; }
+
+/* Les tâches : des post-it */
+ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.5rem; }
+
+li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+  gap: 0.6rem;
+  min-height: 10rem;
+  padding: 1.6rem 0.8rem 0.8rem;
+  background: #fff176;
+  box-shadow: 0.2rem 0.5rem 0.8rem rgba(0, 0, 0, 0.2);
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+  animation: coller 0.3s ease-out;
+}
+li::before { content: "📍"; position: absolute; top: -0.6rem; left: 45%; font-size: 1.4rem; }
+li:nth-child(3n+2) { background: #b8e8fc; transform: rotate(1.5deg); }
+li:nth-child(3n) { background: #ffc6d9; transform: rotate(-0.5deg); }
+li:hover, li:focus-within { transform: rotate(0) scale(1.04); }
+
+li input[type="checkbox"] { width: 1.3rem; height: 1.3rem; accent-color: #2e8b57; }
+li span, li input[type="text"] { flex: 1; min-width: 7rem; overflow-wrap: anywhere; }
+li button { padding: 0.25rem 0.7rem; font-size: 0.85rem; }
+li .supprimer { background: #b00020; border-color: #b00020; }
+
+li.terminee { opacity: 0.75; }
+li.terminee span { text-decoration: line-through; }
+li.terminee::after { content: "✔ FAIT"; position: absolute; top: 0.4rem; right: 0.5rem; color: #1c6b40; font-weight: bold; transform: rotate(12deg); }
+
+footer { margin-top: 1.5rem; text-align: center; font-weight: bold; }
+
+.bravo { animation: fete 0.8s; }
+@keyframes coller { from { opacity: 0; scale: 1.3; } }
+@keyframes fete { 25% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } 75% { rotate: -1deg; } }
+
+@media (max-width: 480px) {
+  body { padding: 1rem 0.5rem; }
+  main { padding: 1rem; }
+  .ligne { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

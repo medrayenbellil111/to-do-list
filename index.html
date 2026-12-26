@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>📌 Mon tableau du jour</h1>
+      <p id="date"></p>
+      <progress id="progression" max="1" value="0" aria-label="Progression des tâches"></progress>
+      <p id="message" aria-live="polite"></p>
+    </header>
+
+    <form id="formulaire">
+      <label for="saisie">Nouvelle tâche</label>
+      <div class="ligne">
+        <input type="text" id="saisie" autocomplete="off" placeholder="Ex. : réviser SQL">
+        <button type="submit">Ajouter</button>
+      </div>
+      <p id="erreur" role="alert"></p>
+    </form>
+
+    <nav id="filtres" aria-label="Filtrer les tâches">
+      <button type="button" data-filtre="toutes" class="actif">Toutes</button>
+      <button type="button" data-filtre="actives">Actives</button>
+      <button type="button" data-filtre="terminees">Terminées</button>
+    </nav>
+
+    <ul id="liste"></ul>
+
+    <footer>
+      <p id="compteur"></p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
