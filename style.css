@@ -1,6 +1,5 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* Fond : tableau de liège */
 body {
   min-height: 100vh;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -45,7 +44,6 @@ button:hover { transform: scale(1.06); }
 #filtres button { background: transparent; color: #6b4226; }
 #filtres button.actif { background: #6b4226; color: #fff; }
 
-/* Les tâches : des post-it */
 ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.5rem; }
 
 li {
